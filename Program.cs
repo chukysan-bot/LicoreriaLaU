@@ -1,13 +1,16 @@
 using Microsoft.EntityFrameworkCore;
 using LicoreriaLaU.Data;
+using LicoreriaLaU.Interfaces;
+using LicoreriaLaU.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// Inyección de Dependencias: registra ApplicationDbContext con PostgreSQL (Npgsql)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
 var app = builder.Build();
 

@@ -1,0 +1,28 @@
+@model IEnumerable<LicoreriaLaU.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos - Licorería La U";
+}
+
+<h2>Productos</h2>
+<p><a asp-action="Create">Nuevo Producto</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio Venta</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.PrecioVenta</td>
+            <td>@item.StockActual</td>
+        </tr>
+    }
+    </tbody>
+</table>

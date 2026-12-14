@@ -22,40 +22,6 @@ namespace LicoreriaLaU.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("LicoreriaLaU.Models.AbonoCredito", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ClienteId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("FechaAbono")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<decimal>("Monto")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)");
-
-                    b.Property<string>("Observacion")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ClienteId");
-
-                    b.HasIndex("UsuarioId");
-
-                    b.ToTable("AbonosCredito");
-                });
-
             modelBuilder.Entity("LicoreriaLaU.Models.Categoria", b =>
                 {
                     b.Property<int>("Id")
@@ -63,10 +29,6 @@ namespace LicoreriaLaU.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Descripcion")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -78,37 +40,7 @@ namespace LicoreriaLaU.Migrations
                     b.ToTable("Categorias");
                 });
 
-            modelBuilder.Entity("LicoreriaLaU.Models.Cliente", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("LimiteCredito")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)");
-
-                    b.Property<string>("NombreCompleto")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("character varying(120)");
-
-                    b.Property<decimal>("SaldoPendiente")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)");
-
-                    b.Property<string>("Telefono")
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Clientes");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.DetalleVenta", b =>
+            modelBuilder.Entity("LicoreriaLaU.Models.DetallePedido", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -117,6 +49,9 @@ namespace LicoreriaLaU.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Cantidad")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PedidoId")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("PrecioUnitario")
@@ -130,16 +65,42 @@ namespace LicoreriaLaU.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
 
-                    b.Property<int>("VentaId")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("PedidoId");
 
                     b.HasIndex("ProductoId");
 
-                    b.HasIndex("VentaId");
+                    b.ToTable("DetallesPedido");
+                });
 
-                    b.ToTable("DetallesVenta");
+            modelBuilder.Entity("LicoreriaLaU.Models.Pedido", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClienteEmail")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClienteNombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Pedidos");
                 });
 
             modelBuilder.Entity("LicoreriaLaU.Models.Producto", b =>
@@ -153,177 +114,42 @@ namespace LicoreriaLaU.Migrations
                     b.Property<int>("CategoriaId")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime?>("FechaVencimiento")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("character varying(120)");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
-                    b.Property<decimal>("PrecioCompra")
+                    b.Property<decimal>("Precio")
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
 
-                    b.Property<decimal>("PrecioVenta")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)");
-
-                    b.Property<string>("Presentacion")
-                        .HasMaxLength(40)
-                        .HasColumnType("character varying(40)");
-
-                    b.Property<int>("ProveedorId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("StockActual")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("StockMinimo")
+                    b.Property<int>("Stock")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CategoriaId");
 
-                    b.HasIndex("ProveedorId");
-
                     b.ToTable("Productos");
                 });
 
-            modelBuilder.Entity("LicoreriaLaU.Models.Proveedor", b =>
+            modelBuilder.Entity("LicoreriaLaU.Models.DetallePedido", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Direccion")
-                        .HasMaxLength(150)
-                        .HasColumnType("character varying(150)");
-
-                    b.Property<string>("RazonSocial")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("character varying(120)");
-
-                    b.Property<string>("Telefono")
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Proveedores");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.Usuario", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<bool>("Activo")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("NombreCompleto")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("NombreUsuario")
-                        .IsRequired()
-                        .HasMaxLength(60)
-                        .HasColumnType("character varying(60)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("Rol")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Usuarios");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.Venta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("ClienteId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("FechaRegistro")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("TipoPago")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<decimal>("Total")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)");
-
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ClienteId");
-
-                    b.HasIndex("UsuarioId");
-
-                    b.ToTable("Ventas");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.AbonoCredito", b =>
-                {
-                    b.HasOne("LicoreriaLaU.Models.Cliente", "Cliente")
-                        .WithMany("Abonos")
-                        .HasForeignKey("ClienteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("LicoreriaLaU.Models.Usuario", "Usuario")
-                        .WithMany("AbonosRegistrados")
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Cliente");
-
-                    b.Navigation("Usuario");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.DetalleVenta", b =>
-                {
-                    b.HasOne("LicoreriaLaU.Models.Producto", "Producto")
-                        .WithMany("DetallesVenta")
-                        .HasForeignKey("ProductoId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("LicoreriaLaU.Models.Venta", "Venta")
+                    b.HasOne("LicoreriaLaU.Models.Pedido", "Pedido")
                         .WithMany("Detalles")
-                        .HasForeignKey("VentaId")
+                        .HasForeignKey("PedidoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("LicoreriaLaU.Models.Producto", "Producto")
+                        .WithMany("DetallesPedido")
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Pedido");
 
                     b.Navigation("Producto");
-
-                    b.Navigation("Venta");
                 });
 
             modelBuilder.Entity("LicoreriaLaU.Models.Producto", b =>
@@ -334,32 +160,7 @@ namespace LicoreriaLaU.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("LicoreriaLaU.Models.Proveedor", "Proveedor")
-                        .WithMany("Productos")
-                        .HasForeignKey("ProveedorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Categoria");
-
-                    b.Navigation("Proveedor");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.Venta", b =>
-                {
-                    b.HasOne("LicoreriaLaU.Models.Cliente", "Cliente")
-                        .WithMany("Ventas")
-                        .HasForeignKey("ClienteId");
-
-                    b.HasOne("LicoreriaLaU.Models.Usuario", "Usuario")
-                        .WithMany("Ventas")
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Cliente");
-
-                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("LicoreriaLaU.Models.Categoria", b =>
@@ -367,33 +168,14 @@ namespace LicoreriaLaU.Migrations
                     b.Navigation("Productos");
                 });
 
-            modelBuilder.Entity("LicoreriaLaU.Models.Cliente", b =>
+            modelBuilder.Entity("LicoreriaLaU.Models.Pedido", b =>
                 {
-                    b.Navigation("Abonos");
-
-                    b.Navigation("Ventas");
+                    b.Navigation("Detalles");
                 });
 
             modelBuilder.Entity("LicoreriaLaU.Models.Producto", b =>
                 {
-                    b.Navigation("DetallesVenta");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.Proveedor", b =>
-                {
-                    b.Navigation("Productos");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.Usuario", b =>
-                {
-                    b.Navigation("AbonosRegistrados");
-
-                    b.Navigation("Ventas");
-                });
-
-            modelBuilder.Entity("LicoreriaLaU.Models.Venta", b =>
-                {
-                    b.Navigation("Detalles");
+                    b.Navigation("DetallesPedido");
                 });
 #pragma warning restore 612, 618
         }

@@ -24,18 +24,7 @@ public class Usuario
     public virtual ICollection<AbonoCredito> AbonosRegistrados { get; set; } = new HashSet<AbonoCredito>();
 }
 
-public class Categoria
-{
-    public int Id { get; set; }
 
-    [Required, StringLength(60)]
-    public string Nombre { get; set; } = string.Empty;
-
-    [StringLength(200)]
-    public string? Descripcion { get; set; }
-
-    public virtual ICollection<Producto> Productos { get; set; } = new HashSet<Producto>();
-}
 
 public class Proveedor
 {
@@ -53,39 +42,7 @@ public class Proveedor
     public virtual ICollection<Producto> Productos { get; set; } = new HashSet<Producto>();
 }
 
-public class Producto
-{
-    public int Id { get; set; }
 
-    [Required, StringLength(120)]
-    public string Nombre { get; set; } = string.Empty;
-
-    [StringLength(40)]
-    public string? Presentacion { get; set; }
-
-    [Range(0, 999999.99)]
-    public decimal PrecioVenta { get; set; }
-
-    [Range(0, 999999.99)]
-    public decimal PrecioCompra { get; set; }
-
-    [Range(0, 100000)]
-    public int StockActual { get; set; }
-
-    [Range(0, 100000)]
-    public int StockMinimo { get; set; } = 5;
-
-    // Nullable: destilados puros sin fecha; cervezas, cremas y bebidas acompañantes sí llevan fecha
-    public DateTime? FechaVencimiento { get; set; }
-
-    public int CategoriaId { get; set; }
-    public virtual Categoria Categoria { get; set; } = null!;
-
-    public int ProveedorId { get; set; }
-    public virtual Proveedor Proveedor { get; set; } = null!;
-
-    public virtual ICollection<DetalleVenta> DetallesVenta { get; set; } = new HashSet<DetalleVenta>();
-}
 
 public class Cliente
 {

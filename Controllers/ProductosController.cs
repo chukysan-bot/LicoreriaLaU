@@ -10,7 +10,7 @@ public class ProductosController : Controller
 
     public ProductosController(IRepository<Producto> repository)
     {
-        _repository = repository; // Desacoplamiento total de ApplicationDbContext
+        _repository = repository;
     }
 
     public async Task<IActionResult> Index()
@@ -25,31 +25,24 @@ public class ProductosController : Controller
         return View();
     }
 
-[HttpPost]
-[ValidateAntiForgeryToken]
-public async Task<IActionResult> Create(Producto producto)
-{
-    if (producto.CategoriaId <= 0)
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(Producto producto)
     {
-        producto.CategoriaId = 1; // ID existente en la tabla Categorias
+        if (producto.CategoriaId <= 0)
+        {
+            producto.CategoriaId = 1; // ID existente en la tabla Categorias
+        }
+
+        ModelState.Remove(nameof(Producto.Categoria));
+
+        if (!ModelState.IsValid)
+        {
+            return View(producto);
+        }
+
+        await _repository.AddAsync(producto);
+        await _repository.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
     }
-
-    if (producto.ProveedorId <= 0)
-    {
-        producto.ProveedorId = 1; // ID existente en la tabla Proveedores
-    }
-
-    ModelState.Remove(nameof(Producto.Categoria));
-    ModelState.Remove(nameof(Producto.Proveedor));
-    ModelState.Remove(nameof(Producto.DetallesVenta));
-
-    if (!ModelState.IsValid)
-    {
-        return View(producto);
-    }
-
-    await _repository.AddAsync(producto);
-    await _repository.SaveChangesAsync();
-    return RedirectToAction(nameof(Index));
-}
 }

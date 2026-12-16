@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
 using LicoreriaLaU.Interfaces;
 using LicoreriaLaU.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LicoreriaLaU.Controllers;
 
@@ -13,27 +13,27 @@ public class ProductosController : Controller
         _repository = repository;
     }
 
+    // GET: /Productos
+    [HttpGet]
     public async Task<IActionResult> Index()
     {
         var productos = await _repository.GetAllAsync();
         return View(productos);
     }
 
+    // GET: /Productos/Create
     [HttpGet]
     public IActionResult Create()
     {
-        return View();
+        return View(new Producto { CategoriaId = 2 });
     }
 
+    // POST: /Productos/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Producto producto)
     {
-        if (producto.CategoriaId <= 0)
-        {
-            producto.CategoriaId = 1; // ID existente en la tabla Categorias
-        }
-
+        producto.Nombre = producto.Nombre?.Trim() ?? string.Empty;
         ModelState.Remove(nameof(Producto.Categoria));
 
         if (!ModelState.IsValid)

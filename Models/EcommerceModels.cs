@@ -7,7 +7,7 @@ public class Categoria
 {
     public int Id { get; set; }
 
-    [Required, StringLength(60)]
+    [Required(ErrorMessage = "El nombre de la categoría es obligatorio."), StringLength(60)]
     public string Nombre { get; set; } = string.Empty;
 
     public virtual ICollection<Producto> Productos { get; set; } = new HashSet<Producto>();
@@ -17,17 +17,23 @@ public class Producto
 {
     public int Id { get; set; }
 
-    [Required, StringLength(100)]
+    [Required(ErrorMessage = "El nombre del producto es obligatorio."), StringLength(100)]
     public string Nombre { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "El precio es obligatorio.")]
+    [Range(0.01, 999999.99, ErrorMessage = "El precio debe ser mayor a 0.")]
     [Precision(18, 2)]
     public decimal Precio { get; set; }
 
+    [Required(ErrorMessage = "El stock es obligatorio.")]
+    [Range(0, 100000, ErrorMessage = "El stock no puede ser negativo.")]
     public int Stock { get; set; }
 
+    [Required(ErrorMessage = "La categoría es obligatoria.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Selecciona o ingresa una categoría válida.")]
     public int CategoriaId { get; set; }
 
-    public virtual Categoria Categoria { get; set; } = null!;
+    public virtual Categoria? Categoria { get; set; }
 
     public virtual ICollection<DetallePedido> DetallesPedido { get; set; } = new HashSet<DetallePedido>();
 }

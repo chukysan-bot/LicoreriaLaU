@@ -44,7 +44,7 @@ public class ProductoRepository : IProductoRepository
                 p.Nombre,
                 p.Precio,
                 p.Stock,
-                p.Categoria.Nombre
+                p.Categoria != null ? p.Categoria.Nombre : "Sin categoría"
             ))
             .ToListAsync();
     }

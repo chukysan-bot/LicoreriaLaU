@@ -4,25 +4,42 @@
     ViewData["Title"] = "Productos - Licorería La U";
 }
 
-<h2>Productos</h2>
-<p><a asp-action="Create">Nuevo Producto</a></p>
+<div class="container mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+        <h2 class="text-primary m-0">Productos</h2>
+        <a asp-action="Create" class="btn btn-success">Nuevo Producto</a>
+    </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Nombre</th>
-            <th>Precio</th>
-            <th>Stock</th>
-        </tr>
-    </thead>
-    <tbody>
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@item.Nombre</td>
-            <td>@item.Precio</td>
-            <td>@item.Stock</td>
-        </tr>
-    }
-    </tbody>
-</table>
+    <div class="table-responsive card shadow-sm p-2">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Categoría ID</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Nombre</td>
+                        <td>@item.Precio.ToString("0.00")</td>
+                        <td>@item.Stock</td>
+                        <td>@item.CategoriaId</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No hay productos registrados todavía.</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

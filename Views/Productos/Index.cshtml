@@ -2,12 +2,28 @@
 
 @{
     ViewData["Title"] = "Productos - Licorería La U";
+    var lista = Model?.ToList() ?? new List<LicoreriaLaU.Models.Producto>();
+    var totalProductos = lista.Count;
+    var totalStock = lista.Sum(x => x.Stock);
+    var valorInventario = lista.Sum(x => x.Precio * x.Stock);
 }
 
 <div class="container mt-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
         <h2 class="text-primary m-0">Productos</h2>
         <a asp-action="Create" class="btn btn-success">Nuevo Producto</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <partial name="_ResumenBox" model="@(("Total de Productos", totalProductos.ToString(), "Registrados en catálogo"))" />
+        </div>
+        <div class="col-12 col-md-4">
+            <partial name="_ResumenBox" model="@(("Unidades en Stock", totalStock.ToString(), "Disponibles en almacén"))" />
+        </div>
+        <div class="col-12 col-md-4">
+            <partial name="_ResumenBox" model="@(("Valor de Inventario", $"Bs. {valorInventario:0.00}", "Precio x Stock actual"))" />
+        </div>
     </div>
 
     <div class="table-responsive card shadow-sm p-2">
@@ -21,9 +37,9 @@
                 </tr>
             </thead>
             <tbody>
-            @if (Model != null && Model.Any())
+            @if (lista.Any())
             {
-                @foreach (var item in Model)
+                @foreach (var item in lista)
                 {
                     <tr>
                         <td>@item.Nombre</td>

@@ -1,5 +1,6 @@
 using LicoreriaLaU.Interfaces;
 using LicoreriaLaU.Models;
+using LicoreriaLaU.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LicoreriaLaU.Controllers;
@@ -25,23 +26,30 @@ public class ProductosController : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        return View(new Producto { CategoriaId = 2 });
+        return View(new ProductoCreateViewModel());
     }
 
     // POST: /Productos/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Producto producto)
+    public async Task<IActionResult> Create(ProductoCreateViewModel vm)
     {
-        producto.Nombre = producto.Nombre?.Trim() ?? string.Empty;
-        ModelState.Remove(nameof(Producto.Categoria));
+        vm.Nombre = vm.Nombre?.Trim() ?? string.Empty;
 
         if (!ModelState.IsValid)
         {
-            return View(producto);
+            return View(vm);
         }
 
-        await _repository.AddAsync(producto);
+        var nuevoProducto = new Producto
+        {
+            Nombre = vm.Nombre,
+            Precio = vm.Precio,
+            Stock = vm.Stock,
+            CategoriaId = vm.CategoriaId
+        };
+
+        await _repository.AddAsync(nuevoProducto);
         await _repository.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }

@@ -1,4 +1,4 @@
-@model LicoreriaLaU.Models.Producto
+@model LicoreriaLaU.ViewModels.ProductoCreateViewModel
 
 @{
     ViewData["Title"] = "Crear Producto - Licorería La U";
@@ -15,7 +15,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Nombre" class="form-label"></label>
-                    <input asp-for="Nombre" class="form-control" placeholder="Ej: Ron Abuelo 750ml" />
+                    <input asp-for="Nombre" class="form-control" placeholder="Ej: Vino Tinto Kohlberg 750ml" />
                     <span asp-validation-for="Nombre" class="text-danger"></span>
                 </div>
 

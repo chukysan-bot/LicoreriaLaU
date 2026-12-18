@@ -1,10 +1,12 @@
 using LicoreriaLaU.Interfaces;
 using LicoreriaLaU.Models;
 using LicoreriaLaU.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LicoreriaLaU.Controllers;
 
+[Authorize] // Solo usuarios autenticados pueden entrar a este controlador
 public class ProductosController : Controller
 {
     private readonly IRepository<Producto> _repository;
@@ -51,6 +53,21 @@ public class ProductosController : Controller
 
         await _repository.AddAsync(nuevoProducto);
         await _repository.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
+
+    // POST: /Productos/Delete/5
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")] // SOLO el Admin puede borrar
+    public async Task<IActionResult> Delete(int id)
+    {
+        var producto = await _repository.GetByIdAsync(id);
+        if (producto != null)
+        {
+            _repository.Remove(producto);
+            await _repository.SaveChangesAsync();
+        }
         return RedirectToAction(nameof(Index));
     }
 }

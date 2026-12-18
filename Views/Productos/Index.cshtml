@@ -6,6 +6,8 @@
     var totalProductos = lista.Count;
     var totalStock = lista.Sum(x => x.Stock);
     var valorInventario = lista.Sum(x => x.Precio * x.Stock);
+    var esAdmin = User.IsInRole("Admin");
+    var totalColumnas = esAdmin ? 5 : 4;
 }
 
 <div class="container mt-4">
@@ -34,6 +36,10 @@
                     <th>Precio</th>
                     <th>Stock</th>
                     <th>Categoría ID</th>
+                    @if (esAdmin)
+                    {
+                        <th>Acciones</th>
+                    }
                 </tr>
             </thead>
             <tbody>
@@ -46,13 +52,23 @@
                         <td>@item.Precio.ToString("0.00")</td>
                         <td>@item.Stock</td>
                         <td>@item.CategoriaId</td>
+                        @if (esAdmin)
+                        {
+                            <td>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Seguro que deseas eliminar este producto?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        }
                     </tr>
                 }
             }
             else
             {
                 <tr>
-                    <td colspan="4" class="text-center text-muted py-3">No hay productos registrados todavía.</td>
+                    <td colspan="@totalColumnas" class="text-center text-muted py-3">No hay productos registrados todavía.</td>
                 </tr>
             }
             </tbody>
